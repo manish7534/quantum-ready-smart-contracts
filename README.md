@@ -13,18 +13,23 @@
 
 Code for the article series **Quantum-Ready Smart Contracts** by [Manish Verma](https://github.com/manish7534).
 
-The series is about one question: what do smart contract developers have to change before Ethereum accounts move to post-quantum signatures? Every part comes with small Solidity contracts and Foundry tests that you can run yourself.
+The series is about one question: what do smart contract developers have to change before Ethereum accounts move to post-quantum signatures? Every part with code comes with small Solidity contracts and Foundry tests that you can run yourself.
 
 > [!WARNING]
 > These are reference patterns for learning. They are **not audited**. Do not use them in production.
 
 ## Contents
 
-| Part | Topic | Code | Tests |
+| Part | Article | Code | Tests |
 |:---:|---|---|:---:|
-| 7 | Five ways a post-quantum migration goes wrong | [`src/part7`](src/part7) · [`test/part7`](test/part7) | 10 |
+| 2 | Your Address Is Not Your Public Key | [`test/part2`](test/part2) | 2 |
+| 3 | What Ethereum's Upgrade Will Fix, and What It Leaves to You | [`src/part3`](src/part3) · [`test/part3`](test/part3) | 5 |
+| 4 | Passkeys Are Not Quantum-Safe Either | [`test/part4`](test/part4) | 3 |
+| 5 | Before and After: Three Contract Patterns Made Quantum-Ready | [`src/part5`](src/part5) · [`test/part5`](test/part5) | 10 |
+| 6 | A Post-Quantum Signature Check in Solidity: What It Actually Costs | [`src/part6`](src/part6) · [`test/part6`](test/part6) | 14 |
+| 7 | Five Ways a Post-Quantum Migration Goes Wrong | [`src/part7`](src/part7) · [`test/part7`](test/part7) | 10 |
 
-Code for the earlier parts will be added later.
+Part 1 is an introduction and has no code.
 
 ## Quick start
 
@@ -33,11 +38,32 @@ You need [Foundry](https://getfoundry.sh).
 ```bash
 git clone https://github.com/manish7534/quantum-ready-smart-contracts
 cd quantum-ready-smart-contracts
-forge install foundry-rs/forge-std
+forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.7.0
 forge test
 ```
 
-All tests pass with Foundry 1.5.1 and Solidity 0.8.28. The optimizer is on (200 runs) in `foundry.toml`.
+All 44 tests pass with Foundry 1.5.1 and Solidity 0.8.28. The optimizer is on (200 runs) in `foundry.toml`.
+
+Run the tests of one part:
+
+```bash
+forge test --match-path "test/part7/*"
+```
+
+## Notes on single parts
+
+- **Part 4** uses the P-256 precompile at `0x100`, which exists from the Osaka upgrade on. Its test file sets that EVM version itself.
+- **Part 5** uses OpenZeppelin Contracts 5.7.0.
+- **Part 6** measures gas. To reproduce the numbers from the article:
+
+  ```bash
+  forge test --gas-report --isolate --match-test test_Cost_Legacy
+  forge test --gas-report --isolate --match-test test_Cost_Readable
+  forge test --gas-report --isolate --match-test test_Cost_Fast
+  ```
+
+- All parts live in one project here, so the import paths differ from the ones printed in the articles. Nothing else is changed.
+- The drafts that the articles discuss keep moving. Each article says on which date its facts were checked.
 
 ## Part 7: five ways a migration goes wrong
 
@@ -51,20 +77,14 @@ Each mistake has a test that shows it happening. Most have a second test that sh
 | 4 | **A lost key count** | One one-time key registered on two chains signs twice, and no contract can know. | `test_Mistake4_OneKeyOnTwoChainsSignsTwice`<br>`test_Fix4_ContractRefusesAKeyThatWasAlreadyUsed` |
 | 5 | **Yesterday's gas number** | A fixed 30,000 gas is enough to check an ECDSA wallet (4,320 gas) but not a hash-based one (63,585 gas). | `test_Mistake5_FixedGasLocksOutTheHashBasedWallet`<br>`test_Fix5_EnoughGasLetsTheSameSignatureThrough` |
 
-Run one test with its trace:
-
-```bash
-forge test --match-test test_Mistake1 -vvv
-```
-
-The post-quantum key in these examples is a Winternitz one-time signature, the simplest hash-based scheme. It is simplified for learning. Standard schemes also mix a public seed and the position of every hash call into that call.
+The post-quantum key in Parts 6 and 7 is a Winternitz one-time signature, the simplest hash-based scheme. It is simplified for learning. Standard schemes also mix a public seed and the position of every hash call into that call.
 
 ## Project layout
 
 ```text
-src/part7/FiveMistakes.sol      contracts, one small example per mistake
-test/part7/FiveMistakes.t.sol   10 Foundry tests
-foundry.toml                    optimizer on, 200 runs
+src/partN/     contracts for Part N
+test/partN/    Foundry tests for Part N
+foundry.toml   optimizer on (200 runs), remappings
 ```
 
 ## The series
