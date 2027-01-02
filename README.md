@@ -6,7 +6,7 @@
   <a href="https://github.com/manish7534/quantum-ready-smart-contracts/actions/workflows/test.yml"><img src="https://github.com/manish7534/quantum-ready-smart-contracts/actions/workflows/test.yml/badge.svg" alt="tests"></a>
   <img src="https://img.shields.io/badge/Solidity-%5E0.8.24-363636?logo=solidity" alt="Solidity ^0.8.24">
   <img src="https://img.shields.io/badge/built%20with-Foundry-orange" alt="Built with Foundry">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20%C2%B7%20Part%206%20review--only-blue" alt="MIT license, Part 6 review-only"></a>
 </p>
 
 # Quantum-Ready Smart Contracts
@@ -62,7 +62,7 @@ forge test --match-path "test/part7/*"
   forge test --gas-report --isolate --match-test test_Cost_Fast
   ```
 
-- All parts live in one project here, so the import paths differ from the ones printed in the articles. Nothing else is changed.
+- All parts live in one project here, so the import paths differ from the ones printed in the articles. The Part 6 files also carry a different license header. Nothing else is changed.
 - The drafts that the articles discuss keep moving. Each article says on which date its facts were checked.
 
 ## Part 7: five ways a migration goes wrong
@@ -93,4 +93,6 @@ The articles are published on Medium, Dev.to and Hashnode ([manish-web3.hashnode
 
 ## License
 
-[MIT](LICENSE)
+Everything except Part 6 is under the [MIT license](LICENSE).
+
+The code of Part 6 (`src/part6` and `test/part6`) is under a separate [review-only license](src/part6/LICENSE). You may read it and run it to review, audit or study it. You may not use it in a product or deployment, or copy, modify or redistribute it, without written permission.
