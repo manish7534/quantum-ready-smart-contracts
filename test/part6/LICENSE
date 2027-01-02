@@ -1,0 +1,26 @@
+Quantum-Ready Smart Contracts, Part 6
+Review-Only License
+
+Copyright (c) 2026 Manish Verma. All rights reserved.
+
+This license applies to the files in the folders src/part6 and test/part6 of
+this repository. From 2 January 2027, the MIT license in the root of the
+repository does not apply to these files.
+
+You may:
+
+  - read these files, and
+  - compile and run them on your own computer, only to review, audit or study
+    them.
+
+You may not, without prior written permission from the copyright holder:
+
+  - use this code, or any part of it, in a product, a service or a deployment,
+  - copy, modify, merge, publish, distribute, sublicense or sell it, or
+  - remove or change this notice.
+
+THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM THE CODE OR FROM ITS USE.
+
+This code is a teaching example. It has not been audited.
