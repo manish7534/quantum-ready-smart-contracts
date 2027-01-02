@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: UNLICENSED
+// Copyright (c) 2026 Manish Verma. All rights reserved. Review only: see the LICENSE file in this folder.
 pragma solidity ^0.8.24;
 
 // Teaching example. NOT production code, and not audited.
