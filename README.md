@@ -28,6 +28,7 @@ The series is about one question: what do smart contract developers have to chan
 | 5 | Before and After: Three Contract Patterns Made Quantum-Ready | [`src/part5`](src/part5) · [`test/part5`](test/part5) | 10 |
 | 6 | A Post-Quantum Signature Check in Solidity: What It Actually Costs | [`src/part6`](src/part6) · [`test/part6`](test/part6) | 14 |
 | 7 | Five Ways a Post-Quantum Migration Goes Wrong | [`src/part7`](src/part7) · [`test/part7`](test/part7) | 10 |
+| 8 | How to Check a Project's Quantum Readiness in Six Steps | [`docs/readiness-sheet.md`](docs/readiness-sheet.md) | |
 
 Part 1 is an introduction and has no code.
 
@@ -79,11 +80,20 @@ Each mistake has a test that shows it happening. Most have a second test that sh
 
 The post-quantum key in Parts 6 and 7 is a Winternitz one-time signature, the simplest hash-based scheme. It is simplified for learning. Standard schemes also mix a public seed and the position of every hash call into that call.
 
+## Part 8: the readiness sheet
+
+Part 8 is a six-step check that fits on one page.
+
+- [The empty sheet](docs/readiness-sheet.md), to copy and fill in for your own project
+- [Example: the Part 5 "before" contracts](docs/example-part5-before.md), 1 of 6 steps ready
+- [Example: the Part 5 "after" contracts](docs/example-part5-after.md), 4 of 6 steps ready
+
 ## Project layout
 
 ```text
 src/partN/     contracts for Part N
 test/partN/    Foundry tests for Part N
+docs/          the readiness sheet of Part 8 and two filled-in examples
 foundry.toml   optimizer on (200 runs), remappings
 ```
 
